@@ -40,6 +40,10 @@ See the [training curves](trained_models/training_curves.pdf).
 
 Against a separate PyTorch reference, Avalanche's final test accuracy was within **0.02 percentage points** on MNIST and **0.06 points** on Fashion-MNIST at the submitted seed. The matched CPU runs include epoch times, throughput, and accuracy curves. [Comparison report](trained_models/Pytorch_Comparison.pdf)
 
+### CuPy GPU demo
+
+On Colab, Avalanche's Fashion-MNIST CNN trained **9.24× faster** with CuPy on a Tesla T4 than with NumPy on a Xeon CPU using two BLAS threads. The median training time was **1.608 s** on the GPU and **14.864 s** on the CPU across three matched runs on 8,192 images in FP32 with batches of 64. Timing excludes warm-up, data loading and transfer, and test evaluation.
+
 ### Reproduce the test scores
 
 Install the dataset loader for MNIST and Fashion-MNIST.
