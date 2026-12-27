@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avalanche-capstone"
+version = "0.1.0"
+description = "A small deep learning library built with NumPy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.20"]
+
+[project.optional-dependencies]
+train = ["mnist==0.2.2"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["avalanche", "avalanche.*"]
