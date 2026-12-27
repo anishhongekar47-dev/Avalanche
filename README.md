@@ -4,13 +4,11 @@ Avalanche is a small deep learning library built from scratch with NumPy. It has
 
 ## Install and try it
 
-From the repository root with Python 3.10 or newer:
+Open a terminal in the Avalanche folder. Install the library with Python 3.10 or newer.
 
 ```sh
-python -m pip install ".[train,test]"
+python -m pip install .
 ```
-
-For just the library, use `python -m pip install .`.
 
 ```python
 from avalanche.tensor import Tensor
@@ -21,7 +19,12 @@ loss.backward()
 print(x.grad)  # [2. 4. 6.]
 ```
 
-Run the tests with `python -m pytest -q`. They cover tensor operations, convolution, pooling, flattening, and selected gradient checks.
+To run the tests, install pytest and run it from the same folder.
+
+```sh
+python -m pip install pytest
+python -m pytest -q tests
+```
 
 ## Models and results
 
@@ -35,7 +38,15 @@ All three ran for **15 epochs** with **batches of 128**, using float32 and Adam.
 
 See the [training curves](trained_models/training_curves.pdf).
 
+Against a separate PyTorch reference, Avalanche's final test accuracy was within **0.02 percentage points** on MNIST and **0.06 points** on Fashion-MNIST at the submitted seed. The matched CPU runs include epoch times, throughput, and accuracy curves. [Comparison report](trained_models/Pytorch_Comparison.pdf)
+
 ### Reproduce the test scores
+
+Install the dataset loader for MNIST and Fashion-MNIST.
+
+```sh
+python -m pip install mnist==0.2.2
+```
 
 ```sh
 python trained_models/train_mnist.py
